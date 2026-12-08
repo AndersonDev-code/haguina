@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Song;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class SongController extends Controller
 {
@@ -56,7 +57,15 @@ class SongController extends Controller
                     'title' => $song->album->title,
                     'cover_path' => $song->album->cover_path,
                 ] : null,
-            ];
+
+                'audio_url' => $song->audio_path
+                    ? Storage::disk($song->audio_disk)->url($song->audio_path)
+                    : null,
+
+                'cover_url' => $song->cover_path
+                    ? Storage::disk('public')->url($song->cover_path)
+                    : null,
+                ];
         });
 
         return response()->json([
