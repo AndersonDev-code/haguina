@@ -1,59 +1,316 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# HAGUINA — Plateforme de streaming musical tchadienne
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Présentation du projet
 
-## About Laravel
+Haguina est une plateforme de streaming musical dédiée à la promotion, à la diffusion et à la valorisation de la musique tchadienne.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Elle permet aux auditeurs de découvrir et d'écouter des titres, aux artistes de publier leurs œuvres et à l'administration de contrôler et gérer l'ensemble de la plateforme.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Dépôt GitHub :** https://github.com/AndersonDev-code/haguina
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 2. Technologies utilisées
 
-## Learning Laravel
+- Backend : Laravel 12
+- Langage backend : PHP 8.2
+- Base de données : MySQL
+- Frontend : Blade, HTML, CSS et JavaScript
+- ORM : Eloquent
+- Authentification : Laravel
+- Environnement local : XAMPP
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 3. Organisation des rôles
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+La plateforme possède trois catégories d'utilisateurs :
 
-## Laravel Sponsors
+- **Auditeur (listener)** : écoute les titres, suit les artistes et utilise les fonctionnalités de la plateforme.
+- **Artiste (artist)** : gère son profil artistique, publie ses titres et ses contenus.
+- **Administrateur (admin)** : supervise et gère l'ensemble de la plateforme.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 4. Mission du collaborateur : développer l'espace administrateur
 
-### Premium Partners
+Ton travail concerne exclusivement le compte administrateur et son tableau de bord.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+L'administrateur doit pouvoir gérer les différentes activités de Haguina depuis une interface centralisée, sécurisée, moderne et responsive.
 
-## Contributing
+### MODULE 1 — Tableau de bord
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Créer un tableau de bord présentant les indicateurs essentiels :
 
-## Code of Conduct
+- Nombre total d'utilisateurs.
+- Nombre d'auditeurs inscrits.
+- Nombre d'artistes inscrits.
+- Nombre de titres publiés.
+- Nombre de titres en attente de validation.
+- Nombre d'abonnements actifs.
+- Revenus générés par les abonnements.
+- Activité récente de la plateforme.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Les statistiques doivent provenir des données réelles de la base de données.
 
-## Security Vulnerabilities
+### MODULE 2 — Gestion des utilisateurs
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+L'administrateur doit pouvoir :
 
-## License
+- Consulter la liste des utilisateurs.
+- Rechercher un utilisateur.
+- Filtrer par rôle et statut.
+- Consulter les informations détaillées d'un utilisateur.
+- Modifier certaines informations autorisées.
+- Suspendre ou réactiver un compte.
+- Consulter l'activité d'un utilisateur.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Les opérations sensibles doivent être protégées. Un administrateur ne doit pas pouvoir supprimer ou désactiver accidentellement le dernier compte administrateur.
+
+### MODULE 3 — Gestion des artistes
+
+L'administrateur doit pouvoir :
+
+- Consulter tous les artistes inscrits.
+- Consulter leurs profils artistiques.
+- Examiner leurs informations.
+- Modifier les informations administratives autorisées.
+- Suspendre ou réactiver un compte artiste.
+- Consulter leurs titres, albums et statistiques.
+
+### MODULE 4 — Gestion des titres musicaux
+
+C'est un module prioritaire.
+
+L'administrateur doit pouvoir :
+
+- Consulter tous les titres publiés ou soumis.
+- Voir les titres en attente de validation.
+- Écouter un titre avant validation.
+- Approuver un titre.
+- Refuser un titre en indiquant le motif du refus.
+- Consulter les informations d'un titre.
+- Modifier les métadonnées autorisées.
+- Retirer ou archiver un titre si nécessaire.
+- Filtrer les titres par artiste, genre et statut.
+
+Un titre soumis par un artiste ne doit pas être automatiquement considéré comme approuvé.
+
+### MODULE 5 — Gestion des albums et des genres
+
+L'administrateur doit pouvoir :
+
+- Créer un genre musical.
+- Modifier un genre.
+- Activer ou désactiver un genre.
+- Consulter les albums.
+- Contrôler les informations des albums.
+- Associer les titres aux albums lorsque nécessaire.
+
+### MODULE 6 — Gestion des abonnements
+
+L'administrateur doit pouvoir :
+
+- Créer et gérer les offres d'abonnement.
+- Définir les tarifs et durées.
+- Activer ou désactiver une offre.
+- Consulter les abonnements des utilisateurs.
+- Identifier les abonnements actifs, expirés et annulés.
+- Consulter l'historique des abonnements.
+
+Les règles d'accès aux titres premium doivent être respectées côté serveur.
+
+### MODULE 7 — Gestion des paiements et des revenus
+
+L'administrateur doit pouvoir :
+
+- Consulter les transactions.
+- Voir les informations relatives aux paiements.
+- Filtrer les paiements par période et statut.
+- Consulter les paiements réussis, en attente ou échoués.
+- Consulter les revenus générés.
+- Consulter les commissions et les éléments nécessaires au suivi financier.
+
+Ne jamais déclarer un paiement réussi sans confirmation vérifiable. Toute intégration à un prestataire de paiement externe devra être validée avec le responsable du projet avant son implémentation.
+
+### MODULE 8 — Gestion des contenus
+
+L'administrateur doit pouvoir superviser les contenus publiés sur la plateforme :
+
+- Publications des artistes.
+- Stories.
+- Événements.
+- Commentaires.
+
+Il doit pouvoir consulter, modérer et retirer les contenus qui ne respectent pas les règles de la plateforme.
+
+### MODULE 9 — Statistiques et rapports
+
+Prévoir une interface de statistiques permettant de consulter :
+
+- Les titres les plus écoutés.
+- Les artistes les plus suivis.
+- L'évolution du nombre d'utilisateurs.
+- L'évolution des abonnements.
+- Les revenus par période.
+- L'activité générale de la plateforme.
+
+Les données doivent être calculées à partir des informations réellement disponibles.
+
+## 5. Organisation technique attendue
+
+Le développement doit respecter l'architecture Laravel déjà présente.
+
+Organisation recommandée :
+
+```text
+app/
+  Http/
+    Controllers/
+      Admin/
+        DashboardController.php
+        UserController.php
+        ArtistController.php
+        SongController.php
+        AlbumController.php
+        GenreController.php
+        SubscriptionController.php
+        PaymentController.php
+        StatisticsController.php
+        ContentController.php
+
+  Http/
+    Middleware/
+      AdminMiddleware.php
+
+resources/
+  views/
+    layouts/
+      admin.blade.php
+
+    admin/
+      dashboard.blade.php
+      users/
+      artists/
+      songs/
+      albums/
+      genres/
+      subscriptions/
+      payments/
+      statistics/
+      contents/
+
+routes/
+  web.php
+```
+
+Cette organisation est indicative et peut être adaptée sans dupliquer le code existant.
+
+## 6. Règles techniques obligatoires
+
+1. Réutiliser les modèles, migrations et relations Eloquent déjà présents.
+2. Ne pas recréer des tables qui existent déjà.
+3. Ne pas modifier les fonctionnalités destinées aux auditeurs et aux artistes sans accord préalable.
+4. Protéger toutes les routes administrateur avec une authentification et un contrôle de rôle côté serveur.
+5. Ne jamais se contenter de masquer les boutons d'administration dans l'interface.
+6. Valider toutes les données reçues dans les formulaires.
+7. Protéger les actions sensibles avec des confirmations.
+8. Utiliser les politiques et middleware appropriés lorsque nécessaire.
+9. Prévoir des messages de succès et d'erreur.
+10. Concevoir une interface responsive pour ordinateur, tablette et téléphone.
+11. Éviter la duplication des vues avec des layouts et composants Blade réutilisables.
+12. Ajouter des tests pour les autorisations et les opérations importantes.
+
+## 7. Identité visuelle
+
+L'interface administrateur doit être moderne, professionnelle et cohérente avec l'identité de Haguina.
+
+Palette de référence :
+
+- Fond sombre : #070A1C
+- Violet : #302788
+- Cyan : #22DFE1
+
+Prévoir notamment :
+
+- Une barre latérale de navigation.
+- Une barre supérieure avec les informations de l'administrateur.
+- Des cartes statistiques.
+- Des tableaux avec recherche et pagination.
+- Des formulaires clairs.
+- Des graphiques pour les statistiques.
+- Une interface responsive.
+
+## 8. Ordre de développement
+
+Le développement doit suivre cet ordre :
+
+**Phase 1 — Fondations**
+- Middleware administrateur.
+- Protection des routes.
+- Layout principal.
+- Connexion au tableau de bord.
+
+**Phase 2 — Gestion opérationnelle**
+- Gestion des utilisateurs.
+- Gestion des artistes.
+- Validation et gestion des titres.
+- Gestion des albums et genres.
+
+**Phase 3 — Gestion financière**
+- Gestion des abonnements.
+- Gestion des paiements.
+- Suivi des revenus et commissions.
+
+**Phase 4 — Modération**
+- Gestion des publications.
+- Gestion des stories.
+- Gestion des événements.
+- Modération des commentaires.
+
+**Phase 5 — Pilotage**
+- Statistiques.
+- Rapports.
+- Tests et corrections.
+- Vérification de la sécurité.
+
+## 9. Limites de la mission
+
+Le collaborateur intervient exclusivement sur l'espace administrateur.
+
+Il ne doit pas entreprendre de refonte des espaces auditeur et artiste, ni modifier les fonctionnalités existantes de publication des artistes sans accord du responsable du projet.
+
+Toute modification des migrations, de l'authentification générale, des rôles ou des fonctionnalités communes doit être discutée avant implémentation.
+
+## 10. Collaboration GitHub
+
+Le dépôt est :
+
+https://github.com/AndersonDev-code/haguina
+
+Règles de collaboration :
+
+- Ne pas travailler directement sur la branche `main`.
+- Récupérer les dernières modifications avant de commencer.
+- Créer une branche pour chaque fonctionnalité.
+- Faire des commits clairs.
+- Envoyer les branches sur GitHub.
+- Créer une Pull Request vers `main`.
+- Attendre la vérification et la validation avant intégration.
+
+Exemple :
+
+```bash
+git pull origin main
+git switch -c feature/admin-dashboard
+```
+
+Après le développement :
+
+```bash
+git add .
+git commit -m "feat: develop admin dashboard"
+git push -u origin feature/admin-dashboard
+```
+
+Créer ensuite une Pull Request sur GitHub.
+
+Ne jamais partager le fichier `.env`, les mots de passe, les clés API ou les identifiants de base de données.
+
+---
+
+**Objectif final :** disposer d'un espace administrateur complet, sécurisé et fonctionnel permettant de superviser et gérer toutes les opérations de la plateforme Haguina depuis une interface unique.
