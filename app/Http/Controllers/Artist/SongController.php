@@ -42,7 +42,11 @@ class SongController extends Controller
             'cover' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
-        $audioPath = $request->file('audio')->store('songs', 'public');
+        $audioDisk = $validated['access_type'] === 'premium'
+            ? 'local'
+            : 'public';
+
+        $audioPath = $request->file('audio')->store('songs', $audioDisk);
 
         $coverPath = null;
 
@@ -64,7 +68,7 @@ class SongController extends Controller
             'title' => $validated['title'],
             'slug' => $slug,
             'description' => $validated['description'] ?? null,
-            'audio_disk' => 'public',
+            'audio_disk' => $audioDisk,
             'audio_path' => $audioPath,
             'audio_format' => strtolower(
                 $request->file('audio')->getClientOriginalExtension()

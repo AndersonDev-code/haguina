@@ -6,6 +6,7 @@
 <title>Haguina – la musique du Tchad</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/haguina.css') }}">
+<link rel="stylesheet" href="{{ asset('css/artist.css') }}">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
 </head>
@@ -43,6 +44,13 @@
 <div id="sheet" class="hide"></div>
 <div id="toast" class="hide" role="status"></div>
 
+
+<script src="{{ asset('js/artist/artist-render.js') }}" defer></script>
+<script src="{{ asset('js/artist/artist-api.js') }}" defer></script>
 <script src="{{ asset('js/haguina.js') }}" defer></script>
+
+<script src="{{ asset('js/artist/artist-events.js') }}" defer></script>
+<script src="{{ asset('js/artist/artist-studio.js') }}" defer></script>
+
 </body>
 </html>

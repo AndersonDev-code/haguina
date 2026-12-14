@@ -204,7 +204,7 @@
             @csrf
 
             <div class="field">
-                <label for="title">Titre de la chanson *</label>
+                <label for="title">Titre de la chanson</label>
                 <input
                     type="text"
                     id="title"
@@ -216,7 +216,7 @@
             </div>
 
             <div class="field">
-                <label for="genre_id">Genre musical *</label>
+                <label for="genre_id">Genre musical</label>
                 <select id="genre_id" name="genre_id" required>
                     <option value="">Choisir un genre</option>
 
@@ -241,7 +241,7 @@
             </div>
 
             <div class="field">
-                <label for="access_type">Type d'accès *</label>
+                <label for="access_type">Type d'accès</label>
                 <select id="access_type" name="access_type" required>
                     <option value="free" @selected(old('access_type') === 'free')>
                         Gratuit
@@ -257,7 +257,7 @@
             </div>
 
             <div class="field">
-                <label for="audio">Fichier audio *</label>
+                <label for="audio">Fichier audio </label>
                 <input
                     type="file"
                     id="audio"

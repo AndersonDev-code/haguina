@@ -24,10 +24,62 @@ function ic(n,s,f){return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'"
 var ANIM=true;
 var TABS=[["disc","home","Accueil"],["srch","search","Recherche"],["news","msg","Actus"],["mm","lib","Bibliothèque"]];
 var $=function(s){return document.querySelector(s)};
-var S={user:null,guest:false,role:"user",mode:"new",tab:"disc",genre:"Tous",q:"",cur:-1,pos:0,playing:false,likes:{},owned:{},ups:[],pls:[],cm:{},subs:{},plo:-1,queue:null,art:"",back:"disc",pay:PAYS[0],theme:"dark",nv:"actus",mmt:"pls",buy:-1,posts:[],stories:[],sv:{},cmp:null,sto:null},ALL=[],timer=null,audio=null;
-try{var sv=JSON.parse(localStorage.getItem("hg")||"{}");for(var k in sv)S[k]=sv[k]}catch(e){}
-S.posts=S.posts||[];S.sv=S.sv||{};S.stories=(S.stories||[]).filter(function(s){return Date.now()-s.t<864e5});
-function save(){try{localStorage.setItem("hg",JSON.stringify({user:S.user,guest:S.guest,likes:S.likes,owned:S.owned,ups:S.ups,pls:S.pls,cm:S.cm,subs:S.subs,pay:S.pay,theme:S.theme,posts:S.posts,stories:S.stories,sv:S.sv}));return true}catch(e){return false}}
+var S={user:null,guest:false,role:"user",mode:"new",tab:"disc",artistTab:"overview",genre:"Tous",q:"",cur:-1,pos:0,playing:false,likes:{},owned:{},ups:[],pls:[],cm:{},subs:{},plo:-1,queue:null,art:"",back:"disc",pay:PAYS[0],theme:"dark",nv:"actus",mmt:"pls",buy:-1,posts:[],stories:[],sv:{},cmp:null,sto:null},ALL=[],timer=null,audio=null;
+
+
+S.posts = S.posts || [];
+S.sv = S.sv || {};
+S.stories = (S.stories || []).filter(function(s) {
+    return Date.now() - s.t < 864e5;
+});
+
+// La sauvegarde locale est désactivée.
+// Les données seront progressivement reliées à Laravel.
+function save() {
+    return true;
+}
+
+// Récupération de la session depuis Laravel
+function restoreSession() {
+    fetch('/me', {
+        method: 'GET',
+        credentials: 'same-origin',
+        headers: {
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(function(response) {
+        var contentType = response.headers.get('content-type') || '';
+
+        if (!response.ok || !contentType.includes('application/json')) {
+            throw new Error('Session absente ou expirée');
+        }
+
+        return response.json();
+    })
+    .then(function(data) {
+        if (data.success && data.user) {
+            S.user = data.user;
+            S.guest = false;
+        } else {
+            S.user = null;
+            S.guest = false;
+        }
+    })
+    .catch(function(error) {
+        console.log('Récupération de session :', error.message);
+        S.user = null;
+        S.guest = false;
+    })
+    .finally(function() {
+        render();
+    });
+}
+
+
+
+
 function pop(el){if(!el)return;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");clearTimeout(el._p);el._p=setTimeout(function(){el.classList.remove("pop")},450)}
 function H(el,h){if(el._h!==h){el._h=h;el.innerHTML=h}}
 function setLike(i){var on=!S.likes[i];if(on)S.likes[i]=1;else delete S.likes[i];save();
@@ -87,17 +139,238 @@ function vMe(){var u=S.user;
 }
 
   return h+'<button class="btn alt wide" style="margin-top:18px" data-act="logout">Se déconnecter</button><p class="note">Démonstration : aucun vrai paiement n’est effectué et les données restent sur cet appareil.</p>'}
+
+
+// var STUDIO_TABS = [
+//     ["overview", "home", "Vue d’ensemble"],
+//     ["songs", "lib", "Mes titres"],
+//     ["posts", "msg", "Publications"],
+//     ["profile", "user", "Mon profil"]
+// ];
+
+// function vArtistStudio() {
+//     var u = S.user;
+//     var name = esc(u.name);
+//     var initial = esc(u.name.charAt(0).toUpperCase());
+
+//     if (S.artistTab === "songs") {
+//         return '<div class="studio-page">' +
+//             '<span class="studio-kicker">CATALOGUE MUSICAL</span>' +
+//             '<h1>Mes titres</h1>' +
+//             '<p class="studio-lead">Gère tes sorties musicales et partage tes créations avec les auditeurs de Haguina.</p>' +
+//             '<div class="studio-panel">' +
+//                 '<div class="studio-panel-icon">' + ic("lib", 28) + '</div>' +
+//                 '<h2>Publier une nouvelle sortie</h2>' +
+//                 '<p>Ajoute un titre à ton catalogue musical.</p>' +
+//                 '<button class="btn" data-act="publish-song">' +
+//                     ic("plus", 18) + ' Publier un titre' +
+//                 '</button>' +
+//             '</div>' +
+//             '<div class="studio-empty">' +
+//                 '<div class="studio-empty-icon">' + ic("lib", 30) + '</div>' +
+//                 '<h3>Gestion du catalogue</h3>' +
+//                 '<p>La liste de tes titres enregistrés sera affichée ici lorsque nous aurons connecté la récupération des sorties depuis Laravel.</p>' +
+//             '</div>' +
+//         '</div>';
+//     }
+
+//     if (S.artistTab === "posts") {
+//         var ownPosts = S.posts.filter(function(p) {
+//             return p.a === u.name;
+//         }).slice().reverse();
+
+//         return '<div class="studio-page">' +
+//             '<span class="studio-kicker">COMMUNICATION</span>' +
+//             '<div class="studio-heading-row">' +
+//                 '<div><h1>Publications</h1>' +
+//                 '<p class="studio-lead">Communique avec ton public et partage tes actualités.</p></div>' +
+//                 '<button class="btn" data-act="cmp" data-v="post">' +
+//                     ic("plus", 18) + ' Publier' +
+//                 '</button>' +
+//             '</div>' +
+//             (ownPosts.length
+//                 ? ownPosts.map(function(p) { return postH(p, 1); }).join("")
+//                 : '<div class="studio-empty">' +
+//                     '<div class="studio-empty-icon">' + ic("msg", 30) + '</div>' +
+//                     '<h3>Aucune publication personnelle</h3>' +
+//                     '<p> tes publications apparaîtront dans cet espace.</p>' +
+//                   '</div>') +
+//         '</div>';
+//     }
+
+//     if (S.artistTab === "profile") {
+//         return '<div class="studio-page">' +
+//             '<span class="studio-kicker">ESPACE PERSONNEL</span>' +
+//             '<h1>Mon profil</h1>' +
+//             '<p class="studio-lead">Informations de ton compte artiste.</p>' +
+//             '<div class="studio-profile">' +
+//                 '<div class="av">' + initial + '</div>' +
+//                 '<div><h2>' + name + '</h2>' +
+//                 '<p>' + esc(u.email || "") + '</p>' +
+//                 '<span class="studio-role">Compte artiste</span></div>' +
+//             '</div>' +
+//             '<div class="studio-panel">' +
+//                 '<h3>Compte Haguina</h3>' +
+//                 '<p>Tu es connecté à ton espace artiste.</p>' +
+//                 '<button class="btn alt" data-act="logout">Se déconnecter</button>' +
+//             '</div>' +
+//         '</div>';
+//     }
+
+//     return '<div class="studio-page">' +
+//         '<section class="studio-hero">' +
+//             '<div class="studio-hero-content">' +
+//                 '<span class="studio-kicker">NHR STUDIO / ESPACE ARTISTE</span>' +
+//                 '<h1>Bonjour, ' + name + '</h1>' +
+//                 '<p>Bienvenue dans ton studio. Prépare tes sorties, partage tes actualités et développe ta présence sur Haguina.</p>' +
+//                 '<div class="studio-actions">' +
+//                     '<button class="btn" data-act="publish-song">' +
+//                         ic("plus", 18) + ' Publier un titre' +
+//                     '</button>' +
+//                     '<button class="btn alt" data-act="studio-tab" data-v="posts">Mes publications</button>' +
+//                 '</div>' +
+//             '</div>' +
+//             '<div class="studio-hero-mark"><span>NHR</span><small>STUDIO</small></div>' +
+//         '</section>' +
+
+//         '<div class="studio-section-head">' +
+//             '<div><span class="studio-kicker">TON ESPACE DE TRAVAIL</span>' +
+//             '<h2>Gestion artistique</h2></div>' +
+//         '</div>' +
+
+//         '<div class="studio-grid">' +
+//             '<button class="studio-card" data-act="studio-tab" data-v="songs">' +
+//                 '<span class="studio-card-icon">' + ic("lib", 25) + '</span>' +
+//                 '<strong>Mes titres</strong>' +
+//                 '<span>Publier et gérer tes sorties musicales</span>' +
+//                 '<span class="studio-card-arrow">→</span>' +
+//             '</button>' +
+//             '<button class="studio-card" data-act="studio-tab" data-v="posts">' +
+//                 '<span class="studio-card-icon">' + ic("msg", 25) + '</span>' +
+//                 '<strong>Publications</strong>' +
+//                 '<span>Partager tes actualités avec ton public</span>' +
+//                 '<span class="studio-card-arrow">→</span>' +
+//             '</button>' +
+//             '<button class="studio-card" data-act="studio-tab" data-v="profile">' +
+//                 '<span class="studio-card-icon">' + ic("user", 25) + '</span>' +
+//                 '<strong>Mon profil</strong>' +
+//                 '<span>Consulter les informations de ton compte</span>' +
+//                 '<span class="studio-card-arrow">→</span>' +
+//             '</button>' +
+//         '</div>' +
+
+//         '<div class="studio-activity">' +
+//             '<span class="studio-kicker">ACTIVITÉ</span>' +
+//             '<h2>Ton activité récente</h2>' +
+//             '<p>Les statistiques d’écoute, les revenus et les abonnés seront affichés ici après la connexion des données analytiques réelles.</p>' +
+//         '</div>' +
+//     '</div>';
+// }
+
+
 var VIEWS={disc:vDisc,srch:vSrch,news:vNews,mm:vMm,me:vMe,art:vArt};
 
-function render(){
-  var ok=S.user||S.guest;$("#auth").classList.toggle("hide",!!ok);$("#shell").classList.toggle("hide",!ok);applyTheme();document.title=NAME+" – la musique du Tchad";
-  if(!ok){authUI();return}
-  ALL=TRACKS.concat(S.ups);
-  $("#hdr").innerHTML='<span class="hb">'+logo("ls")+'<b>'+NAME+'</b></span><span class="sp"></span><button class="ib" data-act="tab" data-v="srch" aria-label="Rechercher">'+ic("search",20)+'</button><button class="av" data-act="tab" data-v="me" aria-label="Mon compte">'+(S.user?esc(S.user.name.charAt(0).toUpperCase()):"?")+'</button>';
-  var vw=$("#view");vw.innerHTML=VIEWS[S.tab]();vw.classList.remove("enter");if(ANIM){void vw.offsetWidth;vw.classList.add("enter");ANIM=false}
-  $("#nav").innerHTML='<div class="nbrand">'+logo("ls")+'<b>'+NAME+'</b></div>'+TABS.map(function(t){return '<button data-act="tab" data-v="'+t[0]+'"'+(S.tab===t[0]?' aria-current="true"':'')+'>'+ic(t[1],24)+t[2]+'</button>'}).join("");
-  $("#npx").innerHTML=ic("down",24);$("#npv").innerHTML=ic("prev",30,1);$("#nnx").innerHTML=ic("next",30,1);ui();
+
+
+function render() {
+    var ok = S.user || S.guest;
+    var isArtist = !!(S.user && S.user.role === "artist");
+
+    document.body.classList.toggle("artist-mode", isArtist);
+
+    $("#auth").classList.toggle("hide", !!ok);
+    $("#shell").classList.toggle("hide", !ok);
+
+    applyTheme();
+    document.title = isArtist
+        ? "NHR Studio – Haguina"
+        : NAME + " – la musique du Tchad";
+
+    if (!ok) {
+        authUI();
+        return;
+    }
+
+    ALL = TRACKS.concat(S.ups);
+
+    if (isArtist) {
+        $("#hdr").innerHTML =
+            '<span class="hb studio-brand">' +
+                '<span class="studio-brand-mark">H</span>' +
+                '<b>HAGUINA <span>STUDIO</span></b>' +
+            '</span>' +
+            '<span class="sp"></span>' +
+            '<button class="btn sm" data-act="publish-song">' +
+                ic("plus", 16) + ' Publier un titre' +
+            '</button>' +
+            '<button class="av" data-act="studio-tab" data-v="profile">' +
+                esc(S.user.name.charAt(0).toUpperCase()) +
+            '</button>';
+
+        var artistView = $("#view");
+        artistView.innerHTML = window.HaguinaArtistRender.render({
+            state: S,
+            escape: esc,
+            icon: ic,
+            renderPost: postH
+        });
+
+        artistView.classList.remove("enter");
+
+        if (ANIM) {
+            void artistView.offsetWidth;
+            artistView.classList.add("enter");
+            ANIM = false;
+        }
+
+        $("#nav").innerHTML =
+            '<div class="nbrand studio-nav-brand">' +
+                '<span class="studio-brand-mark">N</span>' +
+                '<b>HAGUINA <span>STUDIO</span></b>' +
+            '</div>' +
+            window.HaguinaArtistRender.tabs.map(function(t) {
+                return '<button data-act="studio-tab" data-v="' + t[0] + '"' +
+                    (S.artistTab === t[0] ? ' aria-current="true"' : '') +
+                    '>' + ic(t[1], 22) + '<span>' + t[2] + '</span></button>';
+            }).join("");
+
+    } else {
+        $("#hdr").innerHTML =
+            '<span class="hb">' + logo("ls") + '<b>' + NAME + '</b></span>' +
+            '<span class="sp"></span>' +
+            '<button class="ib" data-act="tab" data-v="srch" aria-label="Rechercher">' +
+                ic("search", 20) +
+            '</button>' +
+            '<button class="av" data-act="tab" data-v="me" aria-label="Mon compte">' +
+                (S.user ? esc(S.user.name.charAt(0).toUpperCase()) : "?") +
+            '</button>';
+
+        var vw = $("#view");
+        vw.innerHTML = VIEWS[S.tab]();
+        vw.classList.remove("enter");
+
+        if (ANIM) {
+            void vw.offsetWidth;
+            vw.classList.add("enter");
+            ANIM = false;
+        }
+
+        $("#nav").innerHTML =
+            '<div class="nbrand">' + logo("ls") + '<b>' + NAME + '</b></div>' +
+            TABS.map(function(t) {
+                return '<button data-act="tab" data-v="' + t[0] + '"' +
+                    (S.tab === t[0] ? ' aria-current="true"' : '') +
+                    '>' + ic(t[1], 24) + t[2] + '</button>';
+            }).join("");
+    }
+
+    $("#npx").innerHTML = ic("down", 24);
+    $("#npv").innerHTML = ic("prev", 30, 1);
+    $("#nnx").innerHTML = ic("next", 30, 1);
+
+    ui();
 }
+
 
 
 function authUI(){
@@ -210,38 +483,7 @@ function stNext(d){var g=groups(),o=g[S.sto.g],k=S.sto.k+d;
   else S.sto.k=k;S.sv[g[S.sto.g].a]=1;stShow()}
 function stClose(){clearTimeout(stk);S.sto=null;$("#stv").classList.add("hide");$("#stv").innerHTML="";save();if(S.tab==="news")render()}
 function pickImg(f,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=720,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.72))};im.onerror=function(){toast("Image illisible")};im.src=r.result};r.readAsDataURL(f)}
-async function sendPostToLaravel(content, imageDataUrl) {
-    var form = new FormData();
 
-    form.append("content", content);
-
-    if (imageDataUrl) {
-        var blob = await (await fetch(imageDataUrl)).blob();
-        form.append("image", blob, "publication.jpg");
-    }
-
-    var csrf = document.querySelector('meta[name="csrf-token"]').content;
-
-    var response = await fetch("/posts", {
-        method: "POST",
-        headers: {
-            "X-CSRF-TOKEN": csrf,
-            "Accept": "application/json"
-        },
-        credentials: "same-origin",
-        body: form
-    });
-
-    var data = await response.json().catch(function () {
-        return {};
-    });
-
-    if (!response.ok) {
-        throw new Error(data.message || "Erreur HTTP " + response.status);
-    }
-
-    return data;
-}
 
 async function loginToLaravel(email, password) {
     var csrf = document.querySelector('meta[name="csrf-token"]').content;
@@ -291,6 +533,14 @@ document.addEventListener("click",async function(e){
   if(a==="np"){$("#np").classList.remove("hide");return}
   if(a==="npc"){$("#np").classList.add("hide");return}
   if(a==="tab"){ANIM=true;S.tab=v;S.q="";render();window.scrollTo(0,0)}
+
+  else if (a === "studio-tab") {
+    S.artistTab = v;
+    ANIM = true;
+    render();
+    window.scrollTo(0, 0);
+}
+
   else if(a==="seg"){ANIM=true;S[b.dataset.k]=v;if(b.dataset.k==="mmt")S.plo=-1;render()}
   else if(a==="genre"){ANIM=true;S.genre=v;render()}
   else if(a==="plg"){ANIM=true;S.genre=v;render();var f=vis();if(f.length)play(f[0].i)}
@@ -404,23 +654,8 @@ else if(a==="submit"){
     cookie: document.cookie
 });
 
-        S.user = {
-            id: result.user.id,
-            name: result.user.name,
-            email: result.user.email,
-            role: result.user.role
-        };
-
-        S.guest = false;
-        save();
-
-        ANIM = true;
-        render();
-
-        toast(isNew
-            ? "Compte créé avec succès !"
-            : "Bienvenue sur " + NAME
-        );
+        window.location.reload();
+        return;
 
     } catch(error) {
         console.error("Erreur authentification :", error);
@@ -450,17 +685,9 @@ else if (a === "logout") {
             throw new Error(result.message || "Erreur de déconnexion.");
         }
 
-        // Réinitialiser uniquement l'état de connexion
-        S.user = null;
-        S.guest = false;
-        S.cur = -1;
-        S.playing = false;
-
-        stop();
-        save();
-        render();
-
-        toast("Déconnexion réussie !");
+    //    recharger la page pour réinitialiser l'état de l'application
+        window.location.reload();
+        return;
     } catch (error) {
         console.error("Erreur déconnexion :", error);
         toast(error.message || "Impossible de se déconnecter.");
@@ -486,7 +713,7 @@ else if(a==="pubgo"){
     if(c.k === "post"){
         (async function(){
             try {
-                await sendPostToLaravel(c.x, c.img);
+                await window.HaguinaArtistApi.sendPostToLaravel(c.x, c.img);
 
                 var it = {
                     a: S.user.name,
@@ -568,4 +795,4 @@ document.addEventListener("input",function(e){
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("#stv").classList.contains("hide")){stClose();return}if(e.key==="Enter"&&e.target.id==="cmi"){e.preventDefault();sendCm()}});
 document.addEventListener("change",function(e){if(e.target.id==="pimg"&&e.target.files[0]&&S.cmp){var f=e.target.files[0];S.cmp.x=$("#pcx")?$("#pcx").value:S.cmp.x;pickImg(f,function(d){S.cmp.img=d;shCmp()})}});
-render();
+restoreSession();
