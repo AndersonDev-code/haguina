@@ -35,6 +35,9 @@ Route::middleware('auth')->prefix('artist')->name('artist.')->group(function () 
 
     Route::post('/songs', [ArtistSongController::class, 'store'])
         ->name('songs.store');
+    
+    Route::get('/songs', [ArtistSongController::class, 'index'])
+        ->name('songs.index');
 });
 Route::get('/login', function () {
     return redirect('/');

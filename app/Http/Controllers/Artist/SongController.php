@@ -83,4 +83,44 @@ class SongController extends Controller
             ->route('artist.songs.create')
             ->with('success', 'Chanson envoyée pour validation.');
     }
+
+    /**
+ * Récupérer les titres de l'artiste connecté.
+ */
+public function index(Request $request)
+{
+    $artist = $request->user();
+
+    abort_unless($artist && $artist->role === 'artist', 403);
+
+    $songs = Song::where('artist_id', $artist->id)
+        ->latest()
+        ->get([
+            'id',
+            'artist_id',
+            'genre_id',
+            'title',
+            'slug',
+            'description',
+            'cover_path',
+            'access_type',
+            'status',
+            'play_count',
+            'created_at',
+        ]);
+
+    $songs->transform(function ($song) {
+        $song->cover_url = $song->cover_path
+            ? \Illuminate\Support\Facades\Storage::disk('public')->url($song->cover_path)
+            : null;
+
+        return $song;
+    });
+
+    return response()->json([
+        'success' => true,
+        'songs' => $songs,
+    ]);
+}
+
 }
