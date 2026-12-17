@@ -78,7 +78,7 @@ Start MySQL from XAMPP and create a database named `haguina`.
 ### 5. Run migrations
 
 ```bash
-php artisan migrate
+php artisan migrate --seed
 ```
 
 ### 6. Start the development server
